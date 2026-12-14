@@ -251,9 +251,99 @@
         </div>
 
         <!-- ================= HALAMAN TRY OUT ================= -->
-        <div id="page-tryout" class="content-box">
-            <button class="back-btn" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
-            <h2>Try Out Ujian</h2>
+<div id="page-tryout" class="content-box">
+    <button class="back-btn" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
+    <h2>Try Out & Tugas</h2>
+
+    <!-- Panel Guru: Pilih mau bikin Soal atau Tugas -->
+    <div id="panelGuruTryout" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+            <button class="btn-save" onclick="switchGuruForm('soal')" style="margin-top:0;">+ Tambah Soal Try Out</button>
+            <button class="btn-save" onclick="switchGuruForm('tugas')" style="margin-top:0; background:#2563eb;">+ Tambah Tugas</button>
+        </div>
+
+        <!-- FORM SOAL TRY OUT -->
+        <div id="formSoal">
+            <h3>Buat Soal Try Out</h3>
+            <div class="form-group" style="margin-top:15px;">
+                <label>Kelas</label>
+                <select id="tryoutKelas">
+                    <option value="6">Kelas 6</option>
+                    <option value="8">Kelas 8</option>
+                    <option value="9">Kelas 9</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pertanyaan</label>
+                <textarea rows="3" id="tryoutPertanyaan" placeholder="Tulis soal di sini..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Pilihan A</label>
+                <input type="text" id="tryoutA">
+            </div>
+            <div class="form-group">
+                <label>Pilihan B</label>
+                <input type="text" id="tryoutB">
+            </div>
+            <div class="form-group">
+                <label>Pilihan C</label>
+                <input type="text" id="tryoutC">
+            </div>
+            <div class="form-group">
+                <label>Pilihan D</label>
+                <input type="text" id="tryoutD">
+            </div>
+            <div class="form-group">
+                <label>Jawaban Benar</label>
+                <select id="tryoutJawaban">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+            <button class="btn-save" id="btnSimpanSoal">Simpan Soal</button>
+        </div>
+
+        <!-- FORM TUGAS -->
+        <div id="formTugas" style="display:none;">
+            <h3>Buat Tugas Baru</h3>
+            <div class="form-group" style="margin-top:15px;">
+                <label>Judul Tugas</label>
+                <input type="text" id="tugasJudul" placeholder="Contoh: Tugas Praktik Shalat">
+            </div>
+            <div class="form-group">
+                <label>Deskripsi Tugas</label>
+                <textarea rows="3" id="tugasDeskripsi" placeholder="Jelaskan tugasnya di sini..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Kelas</label>
+                <select id="tugasKelas">
+                    <option value="6">Kelas 6</option>
+                    <option value="8">Kelas 8</option>
+                    <option value="9">Kelas 9</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Deadline (Opsional)</label>
+                <input type="date" id="tugasDeadline">
+            </div>
+            <button class="btn-save" id="btnSimpanTugas" style="background:#2563eb;">Simpan Tugas</button>
+        </div>
+    </div>
+
+    <!-- DAFTAR SOAL TRY OUT -->
+    <h3 style="margin-top:30px;">Daftar Soal Try Out</h3>
+    <div class="item-list" id="listTryout">
+        <p style="color:#64748b; margin-top:10px;">Memuat soal...</p>
+    </div>
+
+    <!-- DAFTAR TUGAS -->
+    <h3 style="margin-top:30px;">Daftar Tugas</h3>
+    <div class="item-list" id="listTugas">
+        <p style="color:#64748b; margin-top:10px;">Memuat tugas...</p>
+    </div>
+                    </div>
 
             <!-- Panel Guru -->
             <div id="panelGuruTryout" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
