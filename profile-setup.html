@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lengkapi Profil - LMS Sekolah</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background-color: #0f172a; color: white; display: flex;
+            justify-content: center; align-items: center; height: 100vh;
+        }
+        .box {
+            background-color: #1e293b; padding: 40px; border-radius: 12px;
+            width: 100%; max-width: 450px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .box h2 { text-align: center; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; color: #94a3b8; margin-bottom: 8px; font-size: 14px; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px; border: 1px solid #334155;
+            border-radius: 8px; background-color: #0f172a; color: white; outline: none;
+        }
+        .btn-save {
+            width: 100%; padding: 12px; background-color: #3b82f6; color: white;
+            border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Lengkapi Profil Anda</h2>
+        <form id="profileForm">
+            <div class="input-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="fullName" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="input-group">
+                <label>Peran (Role)</label>
+                <select id="role" required>
+                    <option value="siswa">Siswa</option>
+                    <option value="guru">Guru</option>
+                </select>
+            </div>
+            <div class="input-group" id="kelasGroup">
+                <label>Kelas</label>
+                <select id="kelas">
+                    <option value="6">Kelas 6</option>
+                    <option value="8">Kelas 8</option>
+                    <option value="9">Kelas 9</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-save">Simpan Profil</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="profile-setup.js"></script>
+</body>
+  </html>
