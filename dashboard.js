@@ -122,7 +122,6 @@ document.getElementById('btnSimpanModul')?.addEventListener('click', async () =>
     document.getElementById('modulFile').value = '';
     loadModul();
 });
-});
 
 async function loadTryout() {
     const { data, error } = await supabaseClient.from('tryout').select('*').order('created_at', { ascending: false });
