@@ -437,6 +437,12 @@
             if(pageId === 'modul') loadModul();
             if(pageId === 'tryout') loadTryout();
         }
+
+        function toggleModulInput() {
+    const sumber = document.getElementById('modulSumber').value;
+    document.getElementById('inputFileModul').style.display = sumber === 'file' ? 'block' : 'none';
+    document.getElementById('inputLinkModul').style.display = sumber === 'link' ? 'block' : 'none';
+        }
     </script>
 </body>
                                                                          </html>
