@@ -59,17 +59,69 @@ async function loadModul() {
 document.getElementById('btnSimpanModul')?.addEventListener('click', async () => {
     const judul = document.getElementById('modulJudul').value;
     const kelas = document.getElementById('modulKelas').value;
-    const link = document.getElementById('modulLink').value;
+    const sumber = document.getElementById('modulSumber').value;
+    const btn = document.getElementById('btnSimpanModul');
 
-    if(!judul || !link) return alert('Judul dan link wajib diisi!');
+    if (!judul) return alert('Judul modul wajib diisi!');
 
-    const { error } = await supabaseClient.from('modul').insert([{ judul, kelas, link_file: link }]);
+    btn.innerText = 'Menyimpan...';
+    btn.disabled = true;
+
+    let linkFile = '';
+
+    if (sumber === 'link') {
+        linkFile = document.getElementById('modulLink').value;
+        if (!linkFile) {
+            alert('Link Google Drive wajib diisi!');
+            btn.innerText = 'Simpan Modul';
+            btn.disabled = false;
+            return;
+        }
+    } else {
+        const file = document.getElementById('modulFile').files[0];
+        if (!file) {
+            alert('Pilih file PDF dulu!');
+            btn.innerText = 'Simpan Modul';
+            btn.disabled = false;
+            return;
+        }
+
+        const fileName = `${Date.now()}_${file.name}`;
+        const { error: uploadError } = await supabaseClient
+            .storage
+            .from('modul-pdf')
+            .upload(fileName, file);
+
+        if (uploadError) {
+            alert('Gagal upload PDF: ' + uploadError.message);
+            btn.innerText = 'Simpan Modul';
+            btn.disabled = false;
+            return;
+        }
+
+        const { data: publicUrl } = supabaseClient
+            .storage
+            .from('modul-pdf')
+            .getPublicUrl(fileName);
+
+        linkFile = publicUrl.publicUrl;
+    }
+
+    const { error } = await supabaseClient
+        .from('modul')
+        .insert([{ judul, kelas, link_file: linkFile }]);
+
+    btn.innerText = 'Simpan Modul';
+    btn.disabled = false;
+
     if (error) return alert('Gagal simpan: ' + error.message);
-    
+
     alert('Modul berhasil disimpan!');
     document.getElementById('modulJudul').value = '';
     document.getElementById('modulLink').value = '';
+    document.getElementById('modulFile').value = '';
     loadModul();
+});
 });
 
 async function loadTryout() {
