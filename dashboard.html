@@ -225,30 +225,42 @@
 
             <!-- Panel Guru -->
             <div id="panelGuruModul" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
-                <h3>Panel Guru: Upload Modul Baru</h3>
-                <div class="form-group" style="margin-top:15px;">
-                    <label>Judul Modul</label>
-                    <input type="text" id="modulJudul" placeholder="Contoh: PAI Kelas 8 Bab 1">
-                </div>
-                <div class="form-group">
-                    <label>Kelas</label>
-                    <select id="modulKelas">
-                        <option value="7">Kelas 7</option>
-                        <option value="8">Kelas 8</option>
-                        <option value="9">Kelas 9</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Link Google Drive / File PDF</label>
-                    <input type="text" id="modulLink" placeholder="https://drive.google.com/...">
-                </div>
-                <button class="btn-save" id="btnSimpanModul">Simpan Modul</button>
-            </div>
+    <h3>Panel Guru: Upload Modul Baru</h3>
 
-            <div class="item-list" id="listModul">
-                <p style="color:#64748b; margin-top:10px;">Memuat modul...</p>
+    <div class="form-group" style="margin-top:15px;">
+        <label>Judul Modul</label>
+        <input type="text" id="modulJudul" placeholder="Contoh: PAI Kelas 8 Bab 1">
+    </div>
+
+    <div class="form-group">
+        <label>Kelas</label>
+        <select id="modulKelas">
+            <option value="7">Kelas 7</option>
+            <option value="8">Kelas 8</option>
+            <option value="9">Kelas 9</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Sumber Materi</label>
+        <select id="modulSumber" onchange="toggleModulInput()">
+            <option value="file">Upload File PDF</option>
+            <option value="link">Pakai Link Google Drive</option>
+        </select>
+    </div>
+
+    <div class="form-group" id="inputFileModul">
+        <label>Upload Buku PDF</label>
+        <input type="file" id="modulFile" accept="application/pdf">
+    </div>
+
+    <div class="form-group" id="inputLinkModul" style="display:none;">
+        <label>Link Google Drive</label>
+        <input type="text" id="modulLink" placeholder="https://drive.google.com/...">
+    </div>
+
+    <button class="btn-save" id="btnSimpanModul">Simpan Modul</button>
             </div>
-        </div>
 
         <!-- ================= HALAMAN TRY OUT ================= -->
 <div id="page-tryout" class="content-box">
