@@ -17,7 +17,19 @@ document.getElementById('profileForm').addEventListener('submit', async (e) => {
     const role = document.getElementById('role').value;
     const kelas = role === 'siswa' ? document.getElementById('kelas').value : null;
 
-    // Ambil data user yang lagi login
+    // === PENGECEKAN KODE RAHASIA GURU ===
+    const KODE_GURU_RAHASIA = 'PAI@#2612'; // Ganti sesuai keinginan lu
+
+    if (role === 'guru') {
+        if (fullName !== KODE_GURU_RAHASIA) {
+            alert('Kode Guru salah! Akses ditolak.');
+            btn.innerText = 'Simpan Profil';
+            btn.disabled = false;
+            return;
+        }
+    }
+    // =====================================
+
     const { data: { user } } = await supabaseClient.auth.getUser();
 
     if (!user) {
@@ -26,7 +38,6 @@ document.getElementById('profileForm').addEventListener('submit', async (e) => {
         return;
     }
 
-    // Update data profil di tabel 'profiles'
     const { error } = await supabaseClient
         .from('profiles')
         .update({ full_name: fullName, role: role, kelas: kelas })
@@ -38,6 +49,6 @@ document.getElementById('profileForm').addEventListener('submit', async (e) => {
         btn.disabled = false;
     } else {
         alert('Profil berhasil disimpan!');
-        window.location.href = 'dashboard.html'; // Lanjut ke dashboard
+        window.location.href = 'dashboard.html';
     }
 });
