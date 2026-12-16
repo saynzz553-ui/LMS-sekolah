@@ -20,14 +20,14 @@ async function checkUser() {
     if (profile) {
         currentUserProfile = profile;
         document.getElementById('userEmail').innerText = session.user.email;
-        document.getElementById('userName').innerText = profile.full_name || 'Tanpa Nama';
+        document.getElementById('userName').innerText = profile.role === 'guru' ? 'Guru/Admin' : (profile.full_name || 'Tanpa Nama');
         
         // Avatar initial
-        const initial = (profile.full_name || '?').charAt(0).toUpperCase();
+        const initial = profile.role === 'guru' ? 'G' : (profile.full_name || '?').charAt(0).toUpperCase();
         document.getElementById('avatarInitial').innerText = initial;
 
         // Isi halaman profil
-        document.getElementById('profileName').innerText = profile.full_name || '-';
+        document.getElementById('profileName').innerText = profile.role === 'guru' ? 'Guru/Admin' : (profile.full_name || '-');
         document.getElementById('profileEmail').innerText = session.user.email;
         document.getElementById('profileRole').innerText = profile.role;
         document.getElementById('profileKelas').innerText = profile.kelas || '-';
