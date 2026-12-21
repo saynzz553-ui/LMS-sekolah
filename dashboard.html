@@ -8,7 +8,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { background-color: #f1f5f9; display: flex; height: 100vh; overflow: hidden; }
 
-        /* SIDEBAR HIJAU */
         .sidebar {
             width: 260px; background-color: #1a6b54; color: white;
             display: flex; flex-direction: column; padding: 20px 0; height: 100%;
@@ -47,10 +46,8 @@
         .profile-text p { font-size: 11px; color: #cbd5e1; }
         .btn-logout { background: none; border: none; color: white; cursor: pointer; }
 
-        /* MAIN CONTENT */
         .main-content { flex: 1; padding: 40px; overflow-y: auto; }
 
-        /* HEADER DASHBOARD */
         .dashboard-header {
             background: linear-gradient(135deg, #1a6b54, #2d8a6f);
             color: white; padding: 30px; border-radius: 12px;
@@ -60,7 +57,6 @@
         .dashboard-header h1 { font-size: 28px; margin-bottom: 8px; }
         .dashboard-header p { font-size: 15px; opacity: 0.9; }
 
-        /* GRID KOTAK-KOTAK ALA GITHUB */
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -84,14 +80,10 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
             border-color: #1a6b54;
         }
-        .card-icon {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
+        .card-icon { font-size: 32px; margin-bottom: 15px; }
         .card h3 { font-size: 18px; color: #1e293b; margin-bottom: 8px; }
         .card p { font-size: 13px; color: #64748b; line-height: 1.5; }
 
-        /* HALAMAN DETAIL (muncul setelah klik kotak) */
         .content-box {
             background-color: white; padding: 30px; border-radius: 12px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
@@ -108,7 +100,6 @@
         }
         .back-btn:hover { background: #cbd5e1; }
 
-        /* FORM & ITEM */
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
         .form-group input, .form-group textarea, .form-group select {
@@ -178,7 +169,7 @@
     <!-- MAIN CONTENT -->
     <div class="main-content">
 
-        <!-- ================= HALAMAN DASHBOARD (KOTAK-KOTAK) ================= -->
+        <!-- ================= HALAMAN DASHBOARD ================= -->
         <div id="page-dashboard">
             <div class="dashboard-header">
                 <h1>Pendidikan Agama Islam</h1>
@@ -191,13 +182,11 @@
                     <h3>Profile</h3>
                     <p>Lihat dan kelola data identitas Anda.</p>
                 </div>
-
                 <div class="card" onclick="showPage('modul')">
                     <div class="card-icon">📚</div>
                     <h3>Modul Buku</h3>
-                    <p>Materi pelajaran untuk Kelas 6, 8, dan 9.</p>
+                    <p>Materi pelajaran untuk Kelas 7, 8, dan 9.</p>
                 </div>
-
                 <div class="card" onclick="showPage('tryout')">
                     <div class="card-icon">📝</div>
                     <h3>Try Out</h3>
@@ -223,211 +212,149 @@
             <button class="back-btn" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
             <h2>Modul Buku (Kelas 7, 8, 9)</h2>
 
-            <!-- Panel Guru -->
             <div id="panelGuruModul" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
-    <h3>Panel Guru: Upload Modul Baru</h3>
-
-    <div class="form-group" style="margin-top:15px;">
-        <label>Judul Modul</label>
-        <input type="text" id="modulJudul" placeholder="Contoh: PAI Kelas 8 Bab 1">
-    </div>
-
-    <div class="form-group">
-        <label>Kelas</label>
-        <select id="modulKelas">
-            <option value="7">Kelas 7</option>
-            <option value="8">Kelas 8</option>
-            <option value="9">Kelas 9</option>
-        </select>
-    </div>
-
-    <div class="form-group">
-        <label>Sumber Materi</label>
-        <select id="modulSumber" onchange="toggleModulInput()">
-            <option value="file">Upload File PDF</option>
-            <option value="link">Pakai Link Google Drive</option>
-        </select>
-    </div>
-
-    <div class="form-group" id="inputFileModul">
-        <label>Upload Buku PDF</label>
-        <input type="file" id="modulFile" accept="application/pdf">
-    </div>
-
-    <div class="form-group" id="inputLinkModul" style="display:none;">
-        <label>Link Google Drive</label>
-        <input type="text" id="modulLink" placeholder="https://drive.google.com/...">
-    </div>
-
-    <button class="btn-save" id="btnSimpanModul">Simpan Modul</button>
-            </div>
-
-        <!-- ================= HALAMAN TRY OUT ================= -->
-<div id="page-tryout" class="content-box">
-    <button class="back-btn" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
-    <h2>Try Out & Tugas</h2>
-
-    <!-- Panel Guru: Pilih mau bikin Soal atau Tugas -->
-    <div id="panelGuruTryout" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
-        <div style="display:flex; gap:10px; margin-bottom:20px;">
-            <button class="btn-save" onclick="switchGuruForm('soal')" style="margin-top:0;">+ Tambah Soal Try Out</button>
-            <button class="btn-save" onclick="switchGuruForm('tugas')" style="margin-top:0; background:#2563eb;">+ Tambah Tugas</button>
-        </div>
-
-        <!-- FORM SOAL TRY OUT -->
-        <div id="formSoal">
-            <h3>Buat Soal Try Out</h3>
-            <div class="form-group" style="margin-top:15px;">
-                <label>Kelas</label>
-                <select id="tryoutKelas">
-                    <option value="6">Kelas 6</option>
-                    <option value="8">Kelas 8</option>
-                    <option value="9">Kelas 9</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Pertanyaan</label>
-                <textarea rows="3" id="tryoutPertanyaan" placeholder="Tulis soal di sini..."></textarea>
-            </div>
-            <div class="form-group">
-                <label>Pilihan A</label>
-                <input type="text" id="tryoutA">
-            </div>
-            <div class="form-group">
-                <label>Pilihan B</label>
-                <input type="text" id="tryoutB">
-            </div>
-            <div class="form-group">
-                <label>Pilihan C</label>
-                <input type="text" id="tryoutC">
-            </div>
-            <div class="form-group">
-                <label>Pilihan D</label>
-                <input type="text" id="tryoutD">
-            </div>
-            <div class="form-group">
-                <label>Jawaban Benar</label>
-                <select id="tryoutJawaban">
-                    <option value="A">A</option>
-                    <option value="B">B</option>
-                    <option value="C">C</option>
-                    <option value="D">D</option>
-                </select>
-            </div>
-            <button class="btn-save" id="btnSimpanSoal">Simpan Soal</button>
-        </div>
-
-        <!-- FORM TUGAS -->
-        <div id="formTugas" style="display:none;">
-            <h3>Buat Tugas Baru</h3>
-            <div class="form-group" style="margin-top:15px;">
-                <label>Judul Tugas</label>
-                <input type="text" id="tugasJudul" placeholder="Contoh: Tugas Praktik Shalat">
-            </div>
-            <div class="form-group">
-                <label>Deskripsi Tugas</label>
-                <textarea rows="3" id="tugasDeskripsi" placeholder="Jelaskan tugasnya di sini..."></textarea>
-            </div>
-            <div class="form-group">
-                <label>Kelas</label>
-                <select id="tugasKelas">
-                    <option value="6">Kelas 6</option>
-                    <option value="8">Kelas 8</option>
-                    <option value="9">Kelas 9</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Deadline (Opsional)</label>
-                <input type="date" id="tugasDeadline">
-            </div>
-            <button class="btn-save" id="btnSimpanTugas" style="background:#2563eb;">Simpan Tugas</button>
-        </div>
-    </div>
-
-    <!-- DAFTAR SOAL TRY OUT -->
-    <h3 style="margin-top:30px;">Daftar Soal Try Out</h3>
-    <div class="item-list" id="listTryout">
-        <p style="color:#64748b; margin-top:10px;">Memuat soal...</p>
-    </div>
-
-    <!-- DAFTAR TUGAS -->
-    <h3 style="margin-top:30px;">Daftar Tugas</h3>
-    <div class="item-list" id="listTugas">
-        <p style="color:#64748b; margin-top:10px;">Memuat tugas...</p>
-    </div>
-                    </div>
-
-            <!-- Panel Guru -->
-            <div id="panelGuruTryout" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
-                <h3>Panel Guru: Buat Soal Try Out</h3>
+                <h3>Panel Guru: Upload Modul Baru</h3>
                 <div class="form-group" style="margin-top:15px;">
+                    <label>Judul Modul</label>
+                    <input type="text" id="modulJudul" placeholder="Contoh: PAI Kelas 8 Bab 1">
+                </div>
+                <div class="form-group">
                     <label>Kelas</label>
-                    <select id="tryoutKelas">
+                    <select id="modulKelas">
                         <option value="7">Kelas 7</option>
                         <option value="8">Kelas 8</option>
                         <option value="9">Kelas 9</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Pertanyaan</label>
-                    <textarea rows="3" id="tryoutPertanyaan" placeholder="Tulis soal di sini..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Pilihan A</label>
-                    <input type="text" id="tryoutA">
-                </div>
-                <div class="form-group">
-                    <label>Pilihan B</label>
-                    <input type="text" id="tryoutB">
-                </div>
-                <div class="form-group">
-                    <label>Pilihan C</label>
-                    <input type="text" id="tryoutC">
-                </div>
-                <div class="form-group">
-                    <label>Pilihan D</label>
-                    <input type="text" id="tryoutD">
-                </div>
-                <div class="form-group">
-                    <label>Jawaban Benar</label>
-                    <select id="tryoutJawaban">
-                        <option value="A">A</option>
-                        <option value="B">B</option>
-                        <option value="C">C</option>
-                        <option value="D">D</option>
+                    <label>Sumber Materi</label>
+                    <select id="modulSumber" onchange="toggleModulInput()">
+                        <option value="file">Upload File PDF</option>
+                        <option value="link">Pakai Link Google Drive</option>
                     </select>
                 </div>
-                <button class="btn-save" id="btnSimpanSoal">Simpan Soal</button>
+                <div class="form-group" id="inputFileModul">
+                    <label>Upload Buku PDF</label>
+                    <input type="file" id="modulFile" accept="application/pdf">
+                </div>
+                <div class="form-group" id="inputLinkModul" style="display:none;">
+                    <label>Link Google Drive</label>
+                    <input type="text" id="modulLink" placeholder="https://drive.google.com/...">
+                </div>
+                <button class="btn-save" id="btnSimpanModul">Simpan Modul</button>
             </div>
 
+            <div class="item-list" id="listModul">
+                <p style="color:#64748b; margin-top:10px;">Memuat modul...</p>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN TRY OUT ================= -->
+        <div id="page-tryout" class="content-box">
+            <button class="back-btn" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
+            <h2>Try Out & Tugas</h2>
+
+            <div id="panelGuruTryout" style="margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; display:none;">
+                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                    <button class="btn-save" onclick="switchGuruForm('soal')" style="margin-top:0;">+ Tambah Soal Try Out</button>
+                    <button class="btn-save" onclick="switchGuruForm('tugas')" style="margin-top:0; background:#2563eb;">+ Tambah Tugas</button>
+                </div>
+
+                <div id="formSoal">
+                    <h3>Buat Soal Try Out</h3>
+                    <div class="form-group" style="margin-top:15px;">
+                        <label>Kelas</label>
+                        <select id="tryoutKelas">
+                            <option value="7">Kelas 7</option>
+                            <option value="8">Kelas 8</option>
+                            <option value="9">Kelas 9</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pertanyaan</label>
+                        <textarea rows="3" id="tryoutPertanyaan" placeholder="Tulis soal di sini..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilihan A</label>
+                        <input type="text" id="tryoutA">
+                    </div>
+                    <div class="form-group">
+                        <label>Pilihan B</label>
+                        <input type="text" id="tryoutB">
+                    </div>
+                    <div class="form-group">
+                        <label>Pilihan C</label>
+                        <input type="text" id="tryoutC">
+                    </div>
+                    <div class="form-group">
+                        <label>Pilihan D</label>
+                        <input type="text" id="tryoutD">
+                    </div>
+                    <div class="form-group">
+                        <label>Jawaban Benar</label>
+                        <select id="tryoutJawaban">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <button class="btn-save" id="btnSimpanSoal">Simpan Soal</button>
+                </div>
+
+                <div id="formTugas" style="display:none;">
+                    <h3>Buat Tugas Baru</h3>
+                    <div class="form-group" style="margin-top:15px;">
+                        <label>Judul Tugas</label>
+                        <input type="text" id="tugasJudul" placeholder="Contoh: Tugas Praktik Shalat">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi Tugas</label>
+                        <textarea rows="3" id="tugasDeskripsi" placeholder="Jelaskan tugasnya di sini..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kelas</label>
+                        <select id="tugasKelas">
+                            <option value="7">Kelas 7</option>
+                            <option value="8">Kelas 8</option>
+                            <option value="9">Kelas 9</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline (Opsional)</label>
+                        <input type="date" id="tugasDeadline">
+                    </div>
+                    <button class="btn-save" id="btnSimpanTugas" style="background:#2563eb;">Simpan Tugas</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top:30px;">Daftar Soal Try Out</h3>
             <div class="item-list" id="listTryout">
                 <p style="color:#64748b; margin-top:10px;">Memuat soal...</p>
             </div>
+
+            <h3 style="margin-top:30px;">Daftar Tugas</h3>
+            <div class="item-list" id="listTugas">
+                <p style="color:#64748b; margin-top:10px;">Memuat tugas...</p>
+            </div>
         </div>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="dashboard.js"></script>
     <script>
         function showPage(pageId, element = null) {
-            // Sembunyikan semua halaman detail & dashboard
             document.getElementById('page-dashboard').style.display = 'none';
             document.querySelectorAll('.content-box').forEach(el => el.style.display = 'none');
 
-            // Tampilkan halaman tujuan
             const target = document.getElementById('page-' + pageId);
-            if (pageId === 'dashboard') {
-                target.style.display = 'block';
-            } else {
-                target.style.display = 'block';
-            }
+            target.style.display = 'block';
 
-            // Update menu active di sidebar
             document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
             if (element) {
                 element.classList.add('active');
             } else {
-                // Kalau yang diklik dari kotak, cari menu sidebar yang sesuai
                 const menuButtons = document.querySelectorAll('.menu-item');
                 if (pageId === 'profile') menuButtons[1].classList.add('active');
                 if (pageId === 'modul') menuButtons[2].classList.add('active');
@@ -439,10 +366,10 @@
         }
 
         function toggleModulInput() {
-    const sumber = document.getElementById('modulSumber').value;
-    document.getElementById('inputFileModul').style.display = sumber === 'file' ? 'block' : 'none';
-    document.getElementById('inputLinkModul').style.display = sumber === 'link' ? 'block' : 'none';
+            const sumber = document.getElementById('modulSumber').value;
+            document.getElementById('inputFileModul').style.display = sumber === 'file' ? 'block' : 'none';
+            document.getElementById('inputLinkModul').style.display = sumber === 'link' ? 'block' : 'none';
         }
     </script>
 </body>
-                                                                         </html>
+</html>
