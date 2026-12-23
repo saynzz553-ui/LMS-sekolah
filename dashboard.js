@@ -1,6 +1,4 @@
-const SUPABASE_URL = 'https://wuahvkkvfnkxuhjmgdcb.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_-1D2_ypAh9WjBPDHGbPKEA_IG_YdMyV';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabaseClient;
 
 let currentUserProfile = null;
 
@@ -22,17 +20,14 @@ async function checkUser() {
         document.getElementById('userEmail').innerText = session.user.email;
         document.getElementById('userName').innerText = profile.role === 'guru' ? 'Guru/Admin' : (profile.full_name || 'Tanpa Nama');
         
-        // Avatar initial
         const initial = profile.role === 'guru' ? 'G' : (profile.full_name || '?').charAt(0).toUpperCase();
         document.getElementById('avatarInitial').innerText = initial;
 
-        // Isi halaman profil
         document.getElementById('profileName').innerText = profile.role === 'guru' ? 'Guru/Admin' : (profile.full_name || '-');
         document.getElementById('profileEmail').innerText = session.user.email;
         document.getElementById('profileRole').innerText = profile.role;
         document.getElementById('profileKelas').innerText = profile.kelas || '-';
 
-        // Tampilkan panel guru jika role guru
         if (profile.role === 'guru') {
             document.getElementById('panelGuruModul').style.display = 'block';
             document.getElementById('panelGuruTryout').style.display = 'block';
@@ -174,14 +169,11 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
     window.location.href = 'index.html';
 });
 
-checkUser();
-// === FUNGSI SWITCH FORM GURU ===
 function switchGuruForm(type) {
     document.getElementById('formSoal').style.display = type === 'soal' ? 'block' : 'none';
     document.getElementById('formTugas').style.display = type === 'tugas' ? 'block' : 'none';
 }
 
-// === LOAD TUGAS ===
 async function loadTugas() {
     const { data, error } = await supabaseClient.from('tugas').select('*').order('created_at', { ascending: false });
     const container = document.getElementById('listTugas');
@@ -199,7 +191,6 @@ async function loadTugas() {
     `).join('');
 }
 
-// === SIMPAN TUGAS (Guru) ===
 document.getElementById('btnSimpanTugas')?.addEventListener('click', async () => {
     const judul = document.getElementById('tugasJudul').value;
     const deskripsi = document.getElementById('tugasDeskripsi').value;
@@ -220,9 +211,10 @@ document.getElementById('btnSimpanTugas')?.addEventListener('click', async () =>
     loadTugas();
 });
 
-// Pastikan loadTugas ikut jalan saat buka halaman tryout
 const originalLoadTryout = loadTryout;
 window.loadTryout = function() {
     originalLoadTryout();
     loadTugas();
 };
+
+checkUser();
