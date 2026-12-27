@@ -1,8 +1,5 @@
-const SUPABASE_URL = 'https://wuahvkkvfnkxuhjmgdcb.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_-1D2_ypAh9WjBPDHGbPKEA_IG_YdMyV';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabaseClient;
 
-// Sembunyikan pilihan kelas kalau yang dipilih Guru
 document.getElementById('role').addEventListener('change', (e) => {
     document.getElementById('kelasGroup').style.display = e.target.value === 'guru' ? 'none' : 'block';
 });
@@ -17,8 +14,7 @@ document.getElementById('profileForm').addEventListener('submit', async (e) => {
     const role = document.getElementById('role').value;
     const kelas = role === 'siswa' ? document.getElementById('kelas').value : null;
 
-    // === PENGECEKAN KODE RAHASIA GURU ===
-    const KODE_GURU_RAHASIA = 'PAI@#2612'; // Ganti sesuai keinginan lu
+    const KODE_GURU_RAHASIA = 'PAI@#2612';
 
     if (role === 'guru') {
         if (fullName !== KODE_GURU_RAHASIA) {
@@ -28,7 +24,6 @@ document.getElementById('profileForm').addEventListener('submit', async (e) => {
             return;
         }
     }
-    // =====================================
 
     const { data: { user } } = await supabaseClient.auth.getUser();
 
