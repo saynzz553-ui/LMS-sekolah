@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - LMS Sekolah</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background-color: #0f172a; color: white; display: flex;
+            justify-content: center; align-items: center; min-height: 100vh;
+            padding: 20px;
+        }
+        .box {
+            background-color: #1e293b; padding: 40px; border-radius: 12px;
+            width: 100%; max-width: 420px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .box h2 { text-align: center; margin-bottom: 25px; }
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; color: #94a3b8; margin-bottom: 6px; font-size: 14px; }
+        .input-group input {
+            width: 100%; padding: 12px; border: 1px solid #334155;
+            border-radius: 8px; background-color: #0f172a; color: white; outline: none;
+        }
+        .input-group input:focus { border-color: #3b82f6; }
+        .btn-register {
+            width: 100%; padding: 12px; background-color: #3b82f6; color: white;
+            border: none; border-radius: 8px; font-size: 16px; font-weight: bold;
+            cursor: pointer; margin-top: 5px;
+        }
+        .btn-register:hover { background-color: #2563eb; }
+        .link-login {
+            text-align: center; margin-top: 18px; font-size: 14px; color: #94a3b8;
+        }
+        .link-login a { color: #3b82f6; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Daftar Akun LMS</h2>
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="Masukkan email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required minlength="6">
+            </div>
+            <div class="input-group">
+                <label>Konfirmasi Password</label>
+                <input type="password" id="regConfirm" placeholder="Ulangi password" required>
+            </div>
+            <div class="input-group">
+                <label>Kode Undangan Sekolah</label>
+                <input type="text" id="regKode" placeholder="Masukkan kode undangan" required>
+            </div>
+            <button type="submit" class="btn-register">Daftar Sekarang</button>
+        </form>
+        <div class="link-login">
+            Sudah punya akun? <a href="index.html">Masuk di sini</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://wuahvkkvfnkxuhjmgdcb.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_-1D2_ypAh9WjBPDHGbPKEA_IG_YdMyV';
+        window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: {
+                storage: window.sessionStorage,
+                autoRefreshToken: true,
+                persistSession: true,
+                detectSessionInUrl: true
+            }
+        });
+    </script>
+    <script src="register.js"></script>
+</body>
+</html>
